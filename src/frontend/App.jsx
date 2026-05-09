@@ -1,23 +1,28 @@
 import { useState, useEffect } from 'preact/hooks';
 
+const logoSmi = new URL('./assets/foto/smi-removebg-preview.png', import.meta.url).href;
+
 // For this strictly structural integration phase, we wrap the vanilla mount
 // without altering the UI or logic to maintain identical CSS and user paths.
 
 export function App() {
   useEffect(() => {
     // Dynamically load the legacy scripts ONLY after the Preact DOM wrapper has actually mounted!
-    import('./assets/js/map.js').then(() => {
-      import('./assets/js/app.js');
-    });
+    // Ganti baris 9 dan 10 jadi begini:
+import('./assets/js/map.js').then(() => {
+  import('./assets/js/app.js');
+});
   }, []);
 
   return (
     <div id="preact-wrapper">
       <div class="hdr">
         <div class="hdr-l">
-          <div class="logo">AUD</div>
+          <div class="logo">
+            <img src={logoSmi} alt="Logo SMi" />
+          </div>
           <div class="hdr-t">
-            <h1>Audit Pengadaan per Kab/Kota</h1>
+            <h1>Anggaran Kota Sukabumi</h1>
             <span>Artifact hasil analyze &middot; LKPP / SiRUP &middot; Tahun Anggaran 2026</span>
           </div>
         </div>

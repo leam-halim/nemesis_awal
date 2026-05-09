@@ -741,6 +741,20 @@ function forEachAuditRow(source, onRow) {
   }
 }
 
+function filterSukabumiData(row) {
+  const lokasiTeks = row.lokasi || '';
+  const namaLembaga = row.lembaga || '';
+
+  // Kriteria 1: Lokasi harus mengandung "Jawa Barat, Sukabumi (Kota)"
+  const lokasiValid = lokasiTeks.includes('Jawa Barat, Sukabumi (Kota)');
+
+  // Kriteria 2: Lembaga harus "Kota Sukabumi"
+  const lembagaValid = namaLembaga === 'Kota Sukabumi';
+
+  // Data lolos filter jika kedua kriteria terpenuhi
+  return lokasiValid && lembagaValid;
+}
+
 function forEachJsonlRow(filePath, onRow) {
   const fd = fs.openSync(filePath, 'r');
   const buffer = Buffer.allocUnsafe(JSONL_READ_BUFFER_SIZE);
@@ -1798,6 +1812,11 @@ function seedDatabase(db) {
     }
 
     forEachAuditRow(auditSource, (row) => {
+      // Filter khusus Kota Sukabumi
+      if (!filterSukabumiData(row)) {
+        return; // Lewati data yang bukan dari Kota Sukabumi
+      }
+
       const record = normalizeAuditRow(row, packageCount);
       const { regionKeys, provinceKeys } = resolveLocation(record.location_raw);
 
@@ -1901,5 +1920,6 @@ export {
   createSchema,
   ensureOwnerMetricsCompatibility,
   ensureRegionMetricsCompatibility,
+  filterSukabumiData,
   seedDatabase,
 };

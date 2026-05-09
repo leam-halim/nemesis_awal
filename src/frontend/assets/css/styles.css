@@ -1,26 +1,34 @@
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
 :root {
-  --b0: #111d35;
-  --b1: #162040;
-  --b2: #1c2847;
-  --b2h: #243155;
-  --bd: #2a3a5e;
-  --ba: #7b86a3;
-  --t1: #e8e4dc;
-  --t2: #a09b8e;
-  --t3: #6b6758;
-  --sage: #b5a882;
-  --olive: #8b7332;
-  --rose: #d4a999;
-  --brick: #a83c2e;
-  --maroon: #3a1510;
-  --steel: #7b86a3;
-  --sage-g: rgba(181, 168, 130, 0.15);
-  --olive-g: rgba(139, 115, 50, 0.15);
-  --rose-g: rgba(212, 169, 153, 0.15);
-  --brick-g: rgba(168, 60, 46, 0.15);
-  --steel-g: rgba(123, 134, 163, 0.15);
+  /* Dasar Latar Belakang (Teal & Sage Green Palette) */
+  --b0: #34848d;    /* Bagian paling atas gambar (Teal) - Background Utama */
+  --b1: #77a485;    /* Bagian kedua (Sage Green) - Header */
+  --b2: #b5cc9b;    /* Bagian ketiga (Moss Green) - Kartu & Sidebar */
+  --b2h: #c9dbaa;   /* Hover state yang lebih terang */
+  --bd: rgba(52, 132, 141, 0.2); /* Border halus */
+  --ba: #e2ecc8;    /* Bagian paling bawah (Cream/Light Green)[cite: 1] */
+
+  /* Warna Teks (Dibuat gelap agar terbaca di atas warna terang) */
+  --t1: #1a3a3a;    /* Judul utama[cite: 1] */
+  --t2: #2d4f4f;    /* Teks sekunder[cite: 1] */
+  --t3: #4a6b6b;    /* Teks keterangan[cite: 1] */
+
+  /* Warna Aksen & Status */
+  --sage: #34848d;  /* Kembalikan Teal sebagai aksen utama[cite: 1] */
+  --olive: #77a485; /* Sage sebagai aksen kedua[cite: 1] */
+  --rose: #dc2626;  /* Tetap merah untuk indikator bahaya agar terlihat[cite: 1] */
+  --brick: #991b1b;
+  --maroon: #450a0a;
+  --steel: #4b6363;
+
+  /* Warna Transparansi */
+  --sage-g: rgba(52, 132, 141, 0.1);
+  --olive-g: rgba(119, 164, 133, 0.1);
+  --rose-g: rgba(220, 38, 38, 0.1);
+  --brick-g: rgba(153, 27, 27, 0.1);
+  --steel-g: rgba(75, 99, 99, 0.1);
 }
+
 * {
   margin: 0;
   padding: 0;
@@ -58,17 +66,22 @@ body {
   gap: 14px;
 }
 .logo {
-  width: 38px;
-  height: 38px;
-  background: linear-gradient(135deg, var(--olive), var(--sage));
-  border-radius: 9px;
+  width: 48px; /* Sesuaikan ukuran logo agar pas dengan teks header */
+  height: 48px;
+  background: transparent; /* Menghapus background putih agar langsung nempel ke header */
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 800;
-  font-size: 14px;
-  color: #fff;
-  box-shadow: 0 4px 20px rgba(181, 168, 130, 0.25);
+  /* Filter drop-shadow memberikan bayangan tepat mengikuti bentuk logo, bukan kotaknya */
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3)); 
+  border: none; /* Pastikan tidak ada border sisa */
+  box-shadow: none; /* Hapus bayangan kotak lama */
+}
+
+.logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* Menjaga logo tetap proporsional */
 }
 .hdr-t h1 {
   font-size: 15px;
